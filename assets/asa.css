@@ -1,0 +1,121 @@
+/* 朝のドル円・運営者・プライバシー の見た目。文字は読みやすさのための書体（BIZ UDPゴシック）。色は 青＝今日・赤＝大きな指標と外れ だけ */
+:root { color-scheme: light dark; --bg: light-dark(#fff, #0c1116); --bg2: light-dark(#f1f3f5, #151c23); --ink: light-dark(#0f1720, #f2f6fa); --sub: light-dark(#46525e, #b3bfca); --line: light-dark(#cbd2d9, #35414c); --b5: light-dark(#1565d8, #3f8cf5); --f5: light-dark(#1565d8, #266bd2); --b8: light-dark(#a9d2ff, #1d4678); --w5: light-dark(#cbd3db, #46535f); --w8: light-dark(#e2e6ea, #29333c); --red: light-dark(#cc1f1a, #ff7b72); --on8: light-dark(#0f1720, #fff) }
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 60px }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "BIZ UDPGothic", "Yu Gothic UI", "Hiragino Sans", sans-serif; overflow-x: clip; -webkit-text-size-adjust: 100% }
+a { color: inherit; text-underline-offset: 3px }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--b5); outline-offset: 2px }
+h1, h2, h3, p, dl, dt, dd, ul, ol { margin: 0; padding: 0 }
+.in { max-width: 1080px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) }
+.top { position: sticky; top: 0; z-index: 5; background: light-dark(#0f1720, #000); color: #fff }
+.top .in { display: flex; justify-content: space-between; align-items: center; gap: 10px }
+.top a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; font-size: 15px; white-space: nowrap }
+.top .logo { font-weight: 700; font-size: 16px }
+.top nav { display: flex; gap: 14px }
+.bu { padding-block: 26px 40px }
+.bu.usu { background: var(--bg2) }
+.bu + .bu { border-top: 1px solid var(--line) }
+h1 { font-size: clamp(30px, 8.2vw, 44px); line-height: 1.2 }
+h2 { font-size: clamp(28px, 7.4vw, 38px); line-height: 1.25 }
+h3 { font-size: clamp(20px, 5.3vw, 25px); line-height: 1.35 }
+.ko { margin-top: 38px }
+.ku { display: inline-block }
+.sub { color: var(--sub); font-size: 15px; line-height: 1.6; margin-top: 6px }
+.furui { background: var(--red); color: light-dark(#fff, #0c1116); font-weight: 700; padding: 10px 14px; margin-top: 14px }
+/* 今日の動き */
+.ugoki { margin-top: 18px }
+.ookii { font-size: clamp(38px, 10.6vw, 52px); font-weight: 700; line-height: 1.15; margin-top: 2px }
+.ookii small { font-size: .5em }
+.bou { display: grid; grid-template-columns: 6.4em 1fr; gap: 7px 10px; align-items: center; margin-top: 12px; font-size: 15px }
+.bou div { display: flex; align-items: center; gap: 8px; font-weight: 700 }
+.bou i { height: 20px; background: var(--w5) }
+.bou .k { font-weight: 700 }
+.bou .k + div i { background: var(--b5) }
+.hutatu { display: grid; grid-template-columns: 1fr 1fr; margin-top: 22px; border-block: 1px solid var(--line) }
+.hutatu > div { padding: 12px 10px 14px 0 }
+.hutatu > div + div { border-left: 1px solid var(--line); padding: 12px 0 14px 14px }
+.hutatu h3 { font-size: 16px }
+.hutatu .naka { font-size: 25px; font-weight: 700; line-height: 1.3; margin-top: 2px }
+.hutatu .naka.aka { font-size: 20px; color: var(--red) }
+.hutatu .sub { font-size: 14px; line-height: 1.5; margin-top: 4px }
+/* 帯の図 */
+.obi { display: grid; grid-template-columns: 52px 1.35fr 1fr; column-gap: 8px; margin-top: 14px }
+.obi .h { font-weight: 700; font-size: 16px; padding-bottom: 5px }
+.obi .g { position: relative; height: 430px }
+.obi .me { position: absolute; left: 0; right: 0; transform: translateY(-50%); font-size: 14px; color: var(--sub) }
+.obi .sen { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line) }
+.obi .b { position: absolute; left: 0; right: 0; background: var(--b8) }
+.obi .b.n { background: var(--f5) }
+.obi .w .b { background: var(--w8) }
+.obi .w .b.n { background: var(--w5) }
+.obi .v { position: absolute; left: 10px; right: 8px; display: flex; justify-content: space-between; align-items: center; height: 26px; font-size: 18px; font-weight: 700; line-height: 1; color: var(--on8) }
+.obi .v i { font-style: normal; font-size: 14px; font-weight: 400 }
+.obi .v.n { color: #fff }
+.obi .w .v { font-size: 15px; color: var(--ink) }
+.obi .ima { position: absolute; left: 0; right: 0; transform: translateY(-50%); display: flex; align-items: center; gap: 8px; color: #fff; font-size: 14px; padding-left: 10px }
+.obi .ima::after { content: ""; flex: 1; border-top: 2px dashed currentColor }
+/* 時間 */
+.jikan { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; height: 180px; margin-top: 8px }
+.jikan div { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center }
+.jikan b { font-size: 14px; line-height: 1.3; white-space: nowrap }
+.jikan span { width: 100%; background: var(--b8) }
+.jikan .t span { background: var(--b5) }
+.jikan .s span { background: var(--red) }
+.jikan i { font-style: normal; font-size: 14px; line-height: 24px; height: 24px; white-space: nowrap; color: var(--sub) }
+.jikan div:last-child i { align-self: flex-end }
+.kuwa { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px }
+.jikan .ima i::before { content: "▲"; color: var(--ink); position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%) }
+/* 予定・発表 */
+.gyou { list-style: none; margin-top: 12px; border-top: 2px solid var(--ink) }
+.gyou li { display: grid; grid-template-columns: 5.4em 3.4em 1fr; gap: 0 8px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line) }
+.gyou time, .gyou .k { font-weight: 700 }
+.gyou .dai { font-weight: 700; color: var(--red) }
+.gyou .y { grid-column: 2 / 4; color: var(--sub) }
+.gyou.k3 li { grid-template-columns: 3.1em 3.2em 1fr; padding: 0 }
+.gyou.k3 a { display: block; padding: 10px 0 }
+.zu { position: relative; height: 130px; margin: 18px 0 0 58px }
+.zu svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+.zu .me { position: absolute; left: -58px; transform: translateY(-50%); font-size: 14px; color: var(--sub) }
+.zu .sen { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line) }
+.zuha { margin: 6px 0 0 58px }
+.zu path { fill: none; stroke: var(--b5); stroke-width: 3; vector-effect: non-scaling-stroke }
+.hasi { display: flex; justify-content: space-between; font-size: 14px; color: var(--sub) }
+.tsuna { display: flex; height: 38px; margin-top: 12px; font-size: 14px; font-weight: 700; line-height: 38px }
+.tsuna span { padding-inline: 10px; white-space: nowrap }
+.tsuna .ka { background: var(--f5); color: #fff }
+.tsuna .ur { background: var(--w5); text-align: right }
+/* 答え合わせ */
+.kotae { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 12px }
+.kotae th, .kotae td { padding: 9px 0; text-align: center; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 400 }
+.kotae thead th { color: var(--sub); border-bottom: 2px solid var(--ink); font-size: 14px }
+.kotae tbody th { text-align: left; font-weight: 700 }
+.kotae col.a { width: 25% } .kotae col.z { width: 17% }
+.kotae td:last-child { font-weight: 700; font-size: 16px; text-align: right }
+.maru, .batu { font-size: 20px; line-height: 1 }
+.maru { color: var(--b5) } .batu { color: var(--red) }
+.hanbun { position: relative; padding-bottom: 28px }
+.hanbun::after { content: ""; position: absolute; left: 50%; top: -5px; height: 48px; border-left: 3px solid var(--ink) }
+.hanbun p { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 14px }
+.ma { margin-top: 38px; padding: 18px 16px 20px; background: var(--bg2) } .ma ul { padding-left: 1.2em; margin-top: 4px; max-width: 46em } .ma li + li { margin-top: 4px } .ma p { margin-top: 8px; max-width: 46em }
+.osu { display: inline-flex; align-items: center; min-height: 48px; margin-top: 14px; padding: 8px 18px; background: var(--f5); color: #fff; font-weight: 700; text-decoration: none }
+.ma .annai { list-style: none; padding: 0; margin-top: 8px } .annai a { display: inline-flex; align-items: center; min-height: 44px }
+details { border-bottom: 1px solid var(--line) }
+.kaku { margin-top: 20px; border-top: 1px solid var(--line) }
+summary { cursor: pointer; min-height: 48px; padding: 11px 0; font-weight: 700 }
+.yoko { overflow-x: auto; padding-bottom: 14px }
+.yoko table { border-collapse: collapse; font-size: 14px; white-space: nowrap }
+.yoko table { width: 100% } .yoko th { line-height: 1.35; font-weight: 700 }
+.yoko th, .yoko td { padding: 6px 3px; border-bottom: 1px solid var(--line); text-align: center }
+.kata { padding-bottom: 16px } .kata dt { font-weight: 700; margin-top: 10px }
+.shu { font-size: 14px; color: var(--sub); line-height: 1.7; margin-top: 30px } .shu p + p { margin-top: 8px }
+footer { border-top: 1px solid var(--line); padding-block: 14px 34px; font-size: 14px }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 20px } footer nav a { display: inline-flex; align-items: center; min-height: 44px }
+/* 文のページ */
+.doc { max-width: 720px; padding-block: 28px 48px } .doc h1 { font-size: 32px } .doc h2 { font-size: 22px; margin-top: 34px } .doc p, .doc ul { margin-top: 10px } .doc ul { padding-left: 1.3em }
+.doc table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px } .doc th, .doc td { text-align: left; vertical-align: top; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line) }
+@media (min-width: 820px) {
+  .bu { padding-block: 36px 56px } .top nav { gap: 26px }
+  .futa { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; align-items: start } .futa > :nth-child(2) > .ko:first-child, .futa > .ko { margin-top: 22px }
+  .kyo > :nth-child(2) { grid-area: 1 / 2 / 3 / 3 } .kyo > :nth-child(4) { grid-column: 1 / 3 }
+  .hutatu .naka { font-size: 30px } .maru, .batu { font-size: 22px }
+}
